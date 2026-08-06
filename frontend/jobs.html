@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers &amp; Portal — Mach2 IT Department</title>
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var t=localStorage.getItem("mach2_theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="assets/img/mach2-logo.png" alt="MACH2" class="brand-logo"><small>IT DEPARTMENT</small></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects &amp; Partners</a>
+      <a href="jobs.html" class="active">Careers</a>
+      <a href="hr.html">HR Portal</a>
+      <a href="jobs.html#portal" class="nav-cta">Portal Login</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">🌙</button>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Careers</span>
+    <h1>Open roles at the IT department.</h1>
+    <p>Filter by skill, review what each role needs, and apply directly — or sign in below if you've already applied or you're a client checking on a project.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="filter-bar">
+      <button class="filter-chip active" data-skill="all">All roles</button>
+      <button class="filter-chip" data-skill="JavaScript">JavaScript</button>
+      <button class="filter-chip" data-skill="SQL">SQL</button>
+      <button class="filter-chip" data-skill="German">German</button>
+      <button class="filter-chip" data-skill="ERP">ERP</button>
+      <button class="filter-chip" data-skill="Networking">Networking</button>
+      <button class="filter-chip" data-skill="CI/CD">CI/CD</button>
+      <button class="filter-chip" data-skill="Cloud">Cloud</button>
+    </div>
+    <div class="job-list" id="job-list"></div>
+  </div>
+</section>
+
+<section id="portal" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Portal</span>
+      <h2>Candidate &amp; Client Login</h2>
+      <p>Candidates can track their application status. Clients can follow the progress of their active projects.</p>
+    </div>
+
+    <div class="portal-toggle">
+      <button class="active" data-portal="candidate">Candidate</button>
+      <button data-portal="client">Client</button>
+    </div>
+
+    <!-- Candidate login / signup -->
+    <div class="portal-panel active" id="panel-candidate">
+      <div class="auth-card" id="candidate-login-card">
+        <h3 style="font-family:var(--font-display);margin-top:0;">Candidate Sign In</h3>
+        <form id="candidate-login-form">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        <p class="switch-link">No account yet? <a href="#" id="show-candidate-register">Create one</a></p>
+      </div>
+
+      <div class="auth-card" id="candidate-register-card" style="display:none;">
+        <h3 style="font-family:var(--font-display);margin-top:0;">Create Candidate Account</h3>
+        <form id="candidate-register-form">
+          <div class="field">
+            <label>Full name</label>
+            <input type="text" required>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label>Phone (optional)</label>
+            <input type="tel">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" placeholder="At least 6 characters" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+        <p class="switch-link">Already have an account? <a href="#" id="show-candidate-login">Sign in</a></p>
+      </div>
+    </div>
+
+    <!-- Client login / signup -->
+    <div class="portal-panel" id="panel-client">
+      <div class="auth-card" id="client-login-card">
+        <h3 style="font-family:var(--font-display);margin-top:0;">Client Sign In</h3>
+        <form id="client-login-form">
+          <div class="field">
+            <label>Work Email</label>
+            <input type="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        <p class="switch-link">New client? <a href="#" id="show-client-register">Create an account</a></p>
+      </div>
+
+      <div class="auth-card" id="client-register-card" style="display:none;">
+        <h3 style="font-family:var(--font-display);margin-top:0;">Create Client Account</h3>
+        <form id="client-register-form">
+          <div class="field">
+            <label>Company name</label>
+            <input type="text" required>
+          </div>
+          <div class="field">
+            <label>Contact name (optional)</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Work email</label>
+            <input type="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" placeholder="At least 6 characters" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+        <p class="switch-link">Already have an account? <a href="#" id="show-client-login">Sign in</a></p>
+      </div>
+    </div>
+
+    <!-- Candidate dashboard (mock) -->
+    <div class="dash" id="dash-candidate">
+      <div class="dash-header">
+        <h2>Your Applications</h2>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <span class="logout-link" id="cand-notif-toggle" style="color:var(--signal);">🔔 Notifications <span id="cand-notif-count"></span></span>
+          <span class="logout-link">Log out</span>
+        </div>
+      </div>
+      <div id="cand-notif-panel" style="display:none;margin-bottom:24px;"></div>
+      <table class="dash-table">
+        <thead><tr><th>Role</th><th>Applied</th><th>Status</th><th>Interview</th><th></th></tr></thead>
+        <tbody id="candidate-applications-body">
+          <tr><td colspan="5" style="color:var(--text-lo)">Loading your applications…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Client dashboard (mock) -->
+    <div class="dash" id="dash-client">
+      <div class="dash-header">
+        <h2>Your Projects</h2>
+        <span class="logout-link">Log out</span>
+      </div>
+      <p style="color:var(--text-lo);font-size:14px;margin:-14px 0 24px;">Engineering &amp; IT projects Mach2 is delivering for your company. Click any row for details.</p>
+
+      <div class="pipeline-bar" id="client-stats-bar" style="margin-bottom:26px;grid-template-columns:repeat(4,1fr);"></div>
+
+      <table class="dash-table">
+        <thead><tr><th>Project</th><th>Last update</th><th>Status</th></tr></thead>
+        <tbody id="client-projects-body">
+          <tr><td colspan="3" style="color:var(--text-lo)">Loading your projects…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- Client project detail modal -->
+<div class="modal-overlay" id="client-project-modal">
+  <div class="modal">
+    <button class="modal-close" id="client-project-close" aria-label="Close">✕</button>
+    <h2 id="client-project-name">Project name</h2>
+    <span class="status" id="client-project-status" style="margin-bottom:18px;"></span>
+    <p id="client-project-desc" style="color:var(--text-lo);font-size:14.5px;"></p>
+    <div class="job-meta" id="client-project-dates" style="margin-top:18px;"></div>
+  </div>
+</div>
+
+<!-- Job detail / apply modal -->
+<div class="modal-overlay" id="job-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+    <h2 id="modal-title">Role title</h2>
+    <div class="job-meta" id="modal-meta"></div>
+    <p id="modal-desc" style="color:var(--text-lo);font-size:14.5px;"></p>
+    <ul id="modal-reqs" style="color:var(--text-lo);font-size:14px;padding-left:20px;line-height:1.8;"></ul>
+    <div class="tags" id="modal-tags" style="margin-bottom:26px;"></div>
+
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;">Apply for this role</h3>
+    <form id="apply-form">
+      <input type="hidden" id="apply-job-id">
+      <input type="hidden" id="apply-job-title">
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" required>
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input type="tel">
+      </div>
+      <div class="field">
+        <label>Your skills</label>
+        <div class="skill-check-grid">
+          <label class="skill-check"><input type="checkbox"> JavaScript</label>
+          <label class="skill-check"><input type="checkbox"> SQL</label>
+          <label class="skill-check"><input type="checkbox"> German</label>
+          <label class="skill-check"><input type="checkbox"> ERP Systems</label>
+          <label class="skill-check"><input type="checkbox"> Networking</label>
+          <label class="skill-check"><input type="checkbox"> CI/CD</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>CV / Resume (PDF, DOC, or DOCX)</label>
+        <input type="file" id="cv-file-input" accept=".pdf,.doc,.docx" style="display:none;">
+        <div class="file-drop" id="file-drop-zone">Click to upload or drag a file here</div>
+      </div>
+      <div class="field">
+        <label>Short message (optional)</label>
+        <textarea placeholder="Anything you'd like us to know"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+      <div class="form-msg" id="apply-msg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Candidate message thread modal -->
+<div class="modal-overlay" id="cand-message-modal">
+  <div class="modal">
+    <button class="modal-close" id="cand-message-close" aria-label="Close">✕</button>
+    <h2 id="cand-message-job-title">Messages</h2>
+    <div id="cand-messages-list" style="max-height:260px;overflow-y:auto;margin:20px 0;"></div>
+    <div class="field">
+      <textarea id="cand-message-input" placeholder="Write a message to the recruiter…" style="min-height:70px;"></textarea>
+    </div>
+    <button class="btn btn-primary btn-block" id="cand-message-send">Send</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mach2 Teleservices Sarl — IT Department, Sousse, Tunisia</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

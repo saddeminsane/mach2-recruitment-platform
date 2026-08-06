@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Portal — Mach2 IT Department</title>
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var t=localStorage.getItem("mach2_theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="assets/img/mach2-logo.png" alt="MACH2" class="brand-logo"><small>HR PORTAL</small></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects &amp; Partners</a>
+      <a href="jobs.html">Careers</a>
+      <a href="hr.html" class="active">HR Portal</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">🌙</button>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Staff only</span>
+    <h1>HR Portal</h1>
+    <p>Review applicants, move them through the hiring pipeline, and keep notes — for Mach2 recruiters.</p>
+  </div>
+</header>
+
+<section id="hr-login-section">
+  <div class="wrap">
+    <div class="auth-card">
+      <h3 style="font-family:var(--font-display);margin-top:0;">Recruiter Sign In</h3>
+      <form id="recruiter-login-form">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="you@mach2.com" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOBS VIEW ================= -->
+<section id="hr-jobs-view" style="display:none;">
+  <div class="wrap">
+    <div class="dash-header">
+      <h2 style="font-family:var(--font-display);font-size:1.5rem;margin:0;">Jobs</h2>
+      <div style="display:flex;align-items:center;gap:18px;">
+        <span class="hr-toplink" id="hr-reports-toggle">📊 Reports</span>
+        <span class="hr-toplink" id="hr-manage-toggle">🛠 Manage</span>
+        <span class="hr-toplink" id="hr-notif-toggle" style="color:var(--signal);">🔔 Notifications <span id="hr-notif-count"></span></span>
+        <span class="logout-link" id="hr-logout">Log out</span>
+      </div>
+    </div>
+    <div id="hr-notif-panel" style="display:none;margin-bottom:24px;"></div>
+
+    <!-- Manage panel: Jobs / Partners / Projects -->
+    <div id="hr-manage-panel" style="display:none;margin-bottom:30px;">
+      <div class="manage-toggle">
+        <button class="active" data-manage="jobs">Jobs</button>
+        <button data-manage="partners">Partners</button>
+        <button data-manage="projects">Projects</button>
+        <button data-manage="team" style="display:none;">Team</button>
+      </div>
+
+      <!-- Jobs sub-panel: create/edit form -->
+      <div class="manage-panel active" id="manage-jobs">
+        <div class="auth-card" style="max-width:none;">
+          <h3 style="font-family:var(--font-display);margin-top:0;" id="hr-job-form-title">Create a new job</h3>
+          <div class="field"><label>Title</label><input type="text" id="hr-job-title-input" placeholder="e.g. Backend Developer"></div>
+          <div class="grid-2">
+            <div class="field"><label>Type</label><input type="text" id="hr-job-type-input" value="Full-time"></div>
+            <div class="field"><label>Location</label><input type="text" id="hr-job-location-input" value="Sousse (on-site)"></div>
+          </div>
+          <div class="field"><label>Description</label><textarea id="hr-job-desc-input" placeholder="What will they work on?"></textarea></div>
+          <div class="field"><label>Skills (comma-separated, must match existing skill names)</label><input type="text" id="hr-job-skills-input" placeholder="JavaScript, SQL, German"></div>
+          <input type="hidden" id="hr-job-edit-id">
+          <button class="btn btn-primary" id="hr-job-create-save">Create job</button>
+          <button class="btn btn-secondary" id="hr-job-cancel-edit" style="display:none;">Cancel edit</button>
+          <div class="form-msg" id="hr-job-create-msg"></div>
+        </div>
+        <p style="color:var(--text-lo);font-size:13.5px;margin-top:14px;">To edit or delete an existing job, use the buttons on its row in the list below.</p>
+      </div>
+
+      <!-- Partners sub-panel -->
+      <div class="manage-panel" id="manage-partners">
+        <div class="auth-card" style="max-width:none;">
+          <h3 style="font-family:var(--font-display);margin-top:0;" id="hr-partner-form-title">Add a partner</h3>
+          <div class="grid-2">
+            <div class="field"><label>Name</label><input type="text" id="hr-partner-name-input" placeholder="Company name"></div>
+            <div class="field"><label>Website (optional)</label><input type="text" id="hr-partner-website-input" placeholder="https://..."></div>
+          </div>
+          <input type="hidden" id="hr-partner-edit-id">
+          <button class="btn btn-primary" id="hr-partner-save">Add partner</button>
+          <button class="btn btn-secondary" id="hr-partner-cancel-edit" style="display:none;">Cancel edit</button>
+          <div class="form-msg" id="hr-partner-msg"></div>
+        </div>
+        <div class="job-list" id="hr-partners-list" style="margin-top:20px;"></div>
+      </div>
+
+      <!-- Projects sub-panel -->
+      <div class="manage-panel" id="manage-projects">
+        <div class="auth-card" style="max-width:none;">
+          <h3 style="font-family:var(--font-display);margin-top:0;" id="hr-project-form-title">Add a project</h3>
+          <div class="field">
+            <label>Client company</label>
+            <select id="hr-project-client-select"><option value="">Loading clients…</option></select>
+          </div>
+          <div class="field"><label>Project name</label><input type="text" id="hr-project-name-input" placeholder="e.g. ERP Data Bridge"></div>
+          <div class="field"><label>Description</label><textarea id="hr-project-desc-input"></textarea></div>
+          <div class="field">
+            <label>Status</label>
+            <select id="hr-project-status-select">
+              <option value="planning">Planning</option>
+              <option value="in_progress">In progress</option>
+              <option value="live">Live</option>
+              <option value="delivered">Delivered</option>
+            </select>
+          </div>
+          <input type="hidden" id="hr-project-edit-id">
+          <button class="btn btn-primary" id="hr-project-save">Add project</button>
+          <button class="btn btn-secondary" id="hr-project-cancel-edit" style="display:none;">Cancel edit</button>
+          <div class="form-msg" id="hr-project-msg"></div>
+        </div>
+        <div class="job-list" id="hr-projects-list" style="margin-top:20px;"></div>
+      </div>
+
+      <!-- Team sub-panel: HR accounts for this company -->
+      <div class="manage-panel" id="manage-team">
+        <p id="hr-team-noadmin-note" style="display:none;color:var(--text-lo);font-size:13.5px;">Only an HR admin can create or remove HR accounts. You can still see your colleagues below.</p>
+        <div class="auth-card" style="max-width:none;" id="hr-team-form-wrap">
+          <h3 style="font-family:var(--font-display);margin-top:0;">Add an HR account</h3>
+          <p style="color:var(--text-lo);font-size:13.5px;margin-top:-6px;">Creates another HR login for your company — they'll be able to sign in straight away.</p>
+          <div class="field"><label>Full name</label><input type="text" id="hr-team-name-input" placeholder="e.g. Yassine Ben Ali"></div>
+          <div class="grid-2">
+            <div class="field"><label>Email</label><input type="email" id="hr-team-email-input" placeholder="name@mach2.com"></div>
+            <div class="field"><label>Title (optional)</label><input type="text" id="hr-team-title-input" placeholder="e.g. HR Manager"></div>
+          </div>
+          <div class="field"><label>Temporary password</label><input type="password" id="hr-team-password-input" placeholder="At least 6 characters"></div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-lo);margin-bottom:16px;cursor:pointer;">
+            <input type="checkbox" id="hr-team-admin-input" style="width:auto;">
+            Make this account an admin (can also create/remove HR accounts)
+          </label>
+          <button class="btn btn-primary" id="hr-team-save">Create HR account</button>
+          <div class="form-msg" id="hr-team-msg"></div>
+        </div>
+        <div class="job-list" id="hr-team-list" style="margin-top:20px;"></div>
+      </div>
+    </div>
+
+    <!-- Reports panel -->
+    <div id="hr-reports-panel" style="display:none;margin-bottom:30px;">
+      <div class="pipeline-bar" id="hr-report-funnel"></div>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <h3>Time to Hire</h3>
+          <p id="hr-report-tth" style="color:var(--text-lo);"></p>
+        </div>
+        <div class="card">
+          <h3>Top Jobs by Applicants</h3>
+          <div id="hr-report-topjobs" style="font-size:14px;color:var(--text-lo);"></div>
+        </div>
+      </div>
+      <a href="#" id="hr-report-export" class="btn btn-secondary btn-sm">Export applications (CSV)</a>
+    </div>
+
+    <div class="job-list" id="hr-jobs-list"></div>
+  </div>
+</section>
+
+<!-- ================= APPLICANTS VIEW ================= -->
+<section id="hr-applicants-view" style="display:none;">
+  <div class="wrap">
+    <span class="back-link" id="hr-back-to-jobs">← Back to jobs</span>
+    <div class="dash-header">
+      <h2 style="font-family:var(--font-display);font-size:1.5rem;margin:0;" id="hr-job-title">Job title</h2>
+      <span class="logout-link" id="hr-logout-2">Log out</span>
+    </div>
+
+    <div class="pipeline-bar" id="hr-pipeline-bar"></div>
+
+    <div class="job-list" id="hr-applicants-list"></div>
+  </div>
+</section>
+
+<!-- ================= APPLICANT DETAIL MODAL ================= -->
+<div class="modal-overlay" id="hr-detail-modal">
+  <div class="modal">
+    <button class="modal-close" id="hr-detail-close" aria-label="Close">✕</button>
+    <h2 id="hr-detail-name">Candidate name</h2>
+    <div class="job-meta" id="hr-detail-meta"></div>
+
+    <div class="detail-section">
+      <h4>Applied for</h4>
+      <p id="hr-detail-job" style="margin:0;font-size:14.5px;"></p>
+    </div>
+
+    <div class="detail-section">
+      <h4>Skills</h4>
+      <div class="tags" id="hr-detail-skills"></div>
+    </div>
+
+    <div class="detail-section">
+      <h4>CV / Message</h4>
+      <p id="hr-detail-message" style="color:var(--text-lo);font-size:14px;"></p>
+      <a href="#" id="hr-detail-cv" target="_blank" class="btn btn-secondary btn-sm" style="display:none;">Download CV</a>
+    </div>
+
+    <div class="detail-section">
+      <h4>Update status</h4>
+      <div class="status-update-row">
+        <select id="hr-status-select">
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="technical_interview">Technical Interview</option>
+          <option value="hr_interview">HR Interview</option>
+          <option value="offer">Offer</option>
+          <option value="accepted">Accepted</option>
+          <option value="rejected">Rejected</option>
+          <option value="withdrawn">Withdrawn</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="hr-status-save">Save</button>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h4>Interviews</h4>
+      <div id="hr-interviews-list"></div>
+      <div class="field" style="margin-top:14px;">
+        <label>Schedule a new interview</label>
+        <select id="hr-interview-type" style="margin-bottom:8px;">
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="technical_interview">Technical Interview</option>
+          <option value="hr_interview">HR Interview</option>
+        </select>
+        <input type="datetime-local" id="hr-interview-datetime" style="margin-bottom:8px;">
+        <input type="text" id="hr-interview-link" placeholder="Meeting link (Google Meet, Zoom, etc.)">
+      </div>
+      <button class="btn btn-secondary btn-sm" id="hr-interview-save">Schedule interview</button>
+    </div>
+
+    <div class="detail-section">
+      <h4>Messages</h4>
+      <div id="hr-messages-list" style="max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
+      <div class="field">
+        <textarea id="hr-message-input" placeholder="Message the candidate…" style="min-height:60px;"></textarea>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="hr-message-save">Send message</button>
+    </div>
+
+    <div class="detail-section">
+      <h4>Notes</h4>
+      <div id="hr-notes-list"></div>
+      <div class="field" style="margin-top:14px;">
+        <textarea id="hr-note-input" placeholder="Add an internal note about this candidate…"></textarea>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="hr-note-save">Add note</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mach2 Teleservices Sarl — IT Department, Sousse, Tunisia</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Careers</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/hr.js"></script>
+</body>
+</html>
